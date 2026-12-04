@@ -8,6 +8,7 @@ import com.example.demo.repository.IClientRepository;
 import com.example.demo.repository.IReservationRepository;
 import com.example.demo.repository.IVehiculeRepository;
 import com.example.demo.service.IReservationService;
+import java.time.LocalDate;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -85,6 +86,12 @@ public class ReservationServiceImpl implements IReservationService {
         client.addReservation(nouvelle);
         vehicule.addReservation(nouvelle);
         return reservationRepository.save(nouvelle);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Reservation> afficherReservationparDate(LocalDate date) {
+        return reservationRepository.afficherReservationparDate(date);
     }
 
     private void valider(Reservation reservation) {
